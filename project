@@ -1,0 +1,76 @@
+#include<stdio.h>
+int main()
+{
+    char a[9]={' ',' ',' ',' ',' ',' ',' ',' ',' '};
+    char move='X';
+    int pos;
+    
+    // Display the position guide for the user (Added for clarity, but minimal)
+    printf("Tic-Tac-Toe Positions:\n");
+    printf("\t0|1|2\n\t-+-+-\n\t3|4|5\n\t-+-+-\n\t6|7|8\n\n");
+    
+    for(int i=1;i<=9;i++)
+    {
+        // --- Loop to handle Occupied Positions and invalid input ---
+        while(1) 
+        {
+            printf("Enter your pos:");
+            if (scanf("%d", &pos) != 1) {
+                // Handle non-integer input
+                printf("⚠️ Invalid input. Please enter a number.\n");
+                while (getchar() != '\n');
+                continue;
+            }
+            
+            // Check if the position is within bounds
+            if (pos < 0 || pos > 8) {
+                printf("⚠️ Position must be between 0 and 8. Try again.\n");
+                continue;
+            }
+            
+            // Check if the position is occupied
+            if(a[pos] != ' ') {
+                printf("❌ Position %d is already occupied. Try again.\n", pos);
+                continue;
+            }
+            break; // Valid input received
+        }
+        // --- End of Occupied Position handling ---
+        
+        a[pos]=move;
+        
+        // Display the board
+        printf("\t%c|%c|%c\n",a[0],a[1],a[2]);
+        printf("\t-+-+-\n");
+        printf("\t%c|%c|%c\n",a[3],a[4],a[5]);
+        printf("\t-+-+-\n");
+        printf("\t%c|%c|%c\n",a[6],a[7],a[8]);
+        
+        // Win Check for X
+        if((a[0]=='X'&&a[1]=='X'&&a[2]=='X')||(a[3]=='X'&&a[4]=='X'&&a[5]=='X')||(a[6]=='X'&&a[7]=='X'&&a[8]=='X')||(a[0]=='X'&&a[3]=='X'&&a[6]=='X')||(a[1]=='X'&&a[4]=='X'&&a[7]=='X')||(a[2]=='X'&&a[5]=='X'&&a[8]=='X')||(a[0]=='X'&&a[4]=='X'&&a[8]=='X')||(a[2]=='X'&&a[4]=='X'&&a[6]=='X'))
+        {
+            printf("X wins!\n");
+            break;
+        }
+        // Win Check for O
+        else if((a[0]=='O'&&a[1]=='O'&&a[2]=='O')||(a[3]=='O'&&a[4]=='O'&&a[5]=='O')||(a[6]=='O'&&a[7]=='O'&&a[8]=='O')||(a[0]=='O'&&a[3]=='O'&&a[6]=='O')||(a[1]=='O'&&a[4]=='O'&&a[7]=='O')||(a[2]=='O'&&a[5]=='O'&&a[8]=='O')||(a[0]=='O'&&a[4]=='O'&&a[8]=='O')||(a[2]=='O'&&a[4]=='O'&&a[6]=='O'))
+        {
+            printf("O wins!\n");
+            break;
+        }
+        // --- Correct Tie Check: Only check if it's the last possible turn (i=9) ---
+        else if(i == 9)
+        {
+             printf("It's a Tie!\n");
+             break;
+        }
+        // --- Removed the incorrect "else printf("Tie")" from your original code ---
+        
+        // Switch player
+        if(move=='X')
+            move='O';
+        else
+            move='X';
+    }
+    return 0;
+}
